@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkillTest1</title>
+
+    <style>
+        body {
+            background-image: url(https://img.freepik.com/free-vector/blank-blue-halftone-background_53876-114466.jpg?semt=ais_hybrid&w=740&q=80);
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Login Page</h1>
+    <p>Enter your details below:</p>
+
+    Username: <input type="text" id="user"><br><br>
+    Password: <input type="password" id="pass"><br><br>
+
+    <input type="checkbox" id="rem" onclick="mySwitch()"> Stay logged in <br><br>
+
+    <button onclick="login()">Login</button>
+    <button onclick="clearAll()">Clear</button>
+
+    <hr>
+
+    <script>
+        var correctU = "mack";
+        var correctP = "1234";
+
+        // placeholder
+        function mySwitch() {
+            const isChecked = document.getElementById("rem").checked;
+            // add your thing here
+        }
+
+        function login() {
+            var u = document.getElementById("user").value.trim();
+            var p = document.getElementById("pass").value.trim();
+
+            switch (u) {
+                case correctU:
+                    if (p === correctP) {
+                        alert("Welcome!");
+                    } else {
+                        alert("Wrong Password!");
+                    }
+                    break;
+                case "":
+                    alert("Insert a name.");
+                    break;
+                default:
+                    alert("User not found!");
+            }
+        }
+
+        function clearAll() {
+            document.getElementById("user").value = "";
+            document.getElementById("pass").value = "";
+            document.getElementById("rem").checked = false;
+        }
+    </script>
+
+</body>
+</html>
